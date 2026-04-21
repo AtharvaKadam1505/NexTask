@@ -1,6 +1,6 @@
 # 📋 Notion-Clone Task Manager
 
-A feature-rich, Notion-inspired task manager built with **React** and **Tailwind CSS**. Supports dark/light themes, three views (Board, List, Calendar), drag-and-drop, projects, subtasks, comments, and full localStorage persistence.
+A feature-rich, Notion-inspired task manager built with **React** and **Tailwind CSS**. Fully responsive across mobile, tablet, and desktop. Supports dark/light themes, three views (Board, List, Calendar), drag-and-drop, projects, subtasks, comments, and full localStorage persistence.
 
 ![React](https://img.shields.io/badge/React-18+-61DAFB?logo=react&logoColor=white&style=flat-square)
 ![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-3.x-38BDF8?logo=tailwindcss&logoColor=white&style=flat-square)
@@ -13,16 +13,46 @@ A feature-rich, Notion-inspired task manager built with **React** and **Tailwind
 
 | Feature | Details |
 |---|---|
+| 📱 **Fully Responsive** | Mobile, tablet, and desktop layouts with breakpoint-aware components |
 | 🌗 **Dark / Light Theme** | Toggle with persistent preference via localStorage |
-| 📋 **Board View** | Kanban columns with drag-and-drop between statuses |
-| 📄 **List View** | Grouped by status; inline checkbox to mark done |
-| 📅 **Calendar View** | Monthly calendar with tasks plotted by due date |
+| 📋 **Board View** | Kanban columns with drag-and-drop (desktop) and horizontal scroll snap (mobile) |
+| 📄 **List View** | Grouped by status; inline checkbox to mark done; compact mobile rows |
+| 📅 **Calendar View** | Monthly calendar — dot indicators on mobile, full chips on desktop |
 | 🗂️ **Projects** | Color-coded projects with emoji; filter tasks per project |
 | ✅ **Subtasks** | Nested checklist with animated progress bar |
 | 💬 **Comments** | Per-task comment thread with timestamps |
 | 🏷️ **Tags** | Color-coded tag badges; add/remove inline |
-| 🔍 **Search & Filter** | Search titles/descriptions/tags; filter by status & priority |
+| 🔍 **Search & Filter** | Desktop inline filters; mobile bottom sheet filter panel |
 | 💾 **localStorage** | All data (tasks, projects, theme) persists across page refreshes |
+
+---
+
+## 📱 Responsive Design
+
+The app is built mobile-first with three distinct layout tiers:
+
+### Mobile (< 768px)
+- **Slide-over sidebar** — off-canvas drawer with backdrop, opened via hamburger button
+- **Bottom navigation bar** — fixed bottom nav with Board / List / Calendar tabs + floating "New" button
+- **Bottom sheet modal** — task detail opens as a slide-up sheet from the bottom, full-width
+- **Tabbed task detail** — Details / Subtasks / Comments tabs inside the modal to save vertical space
+- **Bottom sheet filter panel** — filter options open as a bottom drawer instead of inline dropdowns
+- **Horizontal scroll snap** — Board columns snap into place as you swipe horizontally
+- **Compact list rows** — metadata shown in a secondary sub-row on mobile
+- **Dot calendar** — each day shows colored dots instead of text chips to fit the small grid
+
+### Tablet (768px – 1024px)
+- **Static sidebar** — visible by default, narrower (224px)
+- **Desktop header** — full view switcher and inline filter controls
+- **Full modal** — task detail centers in a scrollable overlay
+- **Standard board** — horizontal scroll with wider columns
+
+### Desktop (> 1024px)
+- **Wider sidebar** (240px)
+- **Full filter bar** — search input, status and priority dropdowns all visible inline
+- **Drag-and-drop board** — HTML5 drag-and-drop between columns
+- **Large calendar cells** — full task title chips in calendar cells
+- **Full task row** — all metadata visible in list view rows
 
 ---
 
@@ -30,40 +60,39 @@ A feature-rich, Notion-inspired task manager built with **React** and **Tailwind
 
 ### Prerequisites
 
-Make sure you have the following installed:
-
 - [Node.js](https://nodejs.org/) v18 or higher
-- npm v9+ (comes with Node.js) or [yarn](https://yarnpkg.com/)
+- npm v9+ or [yarn](https://yarnpkg.com/)
 
-Check versions:
 ```bash
-node -v
-npm -v
+node -v   # should be 18+
+npm -v    # should be 9+
 ```
 
 ---
 
-### 1. Create a Vite + React project
+### Step 1 — Create a Vite + React project
 
 ```bash
 npm create vite@latest notion-task-manager -- --template react
 cd notion-task-manager
 ```
 
-### 2. Install dependencies
+### Step 2 — Install dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Install and configure Tailwind CSS
+### Step 3 — Install Tailwind CSS
 
 ```bash
 npm install -D tailwindcss@3 postcss autoprefixer
 npx tailwindcss init -p
 ```
 
-Open `tailwind.config.js` and update the `content` field:
+### Step 4 — Configure Tailwind
+
+Open `tailwind.config.js` and update:
 
 ```js
 /** @type {import('tailwindcss').Config} */
@@ -79,9 +108,9 @@ export default {
 }
 ```
 
-### 4. Add Tailwind directives to your CSS
+### Step 5 — Add Tailwind to CSS
 
-Open `src/index.css` and replace all contents with:
+Replace all contents of `src/index.css`:
 
 ```css
 @tailwind base;
@@ -89,25 +118,17 @@ Open `src/index.css` and replace all contents with:
 @tailwind utilities;
 ```
 
-### 5. Add the component
+### Step 6 — Add the component
 
-Copy `notion-task-manager.jsx` into your project:
+Copy `notion-task-manager.jsx` to your project:
 
 ```bash
-# From the repo root, copy the file:
 cp notion-task-manager.jsx src/App.jsx
 ```
 
-Or manually replace `src/App.jsx` with the contents of `notion-task-manager.jsx`.
+### Step 7 — Clean up main.jsx
 
-### 6. Clean up default files (optional)
-
-You can delete the default Vite boilerplate:
-```bash
-rm src/App.css
-```
-
-Make sure `src/main.jsx` looks like this:
+Make sure `src/main.jsx` looks like:
 
 ```jsx
 import React from 'react'
@@ -122,13 +143,15 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 )
 ```
 
-### 7. Run the development server
+You can also delete `src/App.css` (it's not needed).
+
+### Step 8 — Run
 
 ```bash
 npm run dev
 ```
 
-Open your browser at **http://localhost:5173** 🎉
+Open **http://localhost:5173** 🎉
 
 ---
 
@@ -136,13 +159,10 @@ Open your browser at **http://localhost:5173** 🎉
 
 ```bash
 npm run build
+npm run preview   # preview the build locally
 ```
 
-The output will be in the `dist/` folder. You can serve it with:
-
-```bash
-npm run preview
-```
+Output lands in `dist/`.
 
 ---
 
@@ -153,7 +173,7 @@ notion-task-manager/
 ├── public/
 │   └── vite.svg
 ├── src/
-│   ├── App.jsx              ← Main component (this file)
+│   ├── App.jsx              ← All components (single file)
 │   ├── main.jsx             ← React entry point
 │   └── index.css            ← Tailwind directives
 ├── index.html
@@ -165,50 +185,47 @@ notion-task-manager/
 
 ---
 
-## 🧩 Component Overview
+## 🧩 Component Architecture
 
 ```
-App
-├── ThemeContext (dark/light)
-├── Sidebar
-│   └── Project list + nav
+App (ThemeContext.Provider)
+├── Sidebar                  ← Slide-over on mobile / static on desktop
 ├── Header
-│   ├── View switcher (Board | List | Calendar)
-│   ├── ThemeToggle 🌗
-│   ├── Search + Filters
-│   └── New Task button
-├── BoardView
-│   └── BoardColumn × 4 (drag & drop)
-│       └── TaskCard
-├── ListView
-│   └── Grouped rows with inline toggle
-├── CalendarView
-│   └── Monthly grid with task chips
-├── TaskModal (detail panel)
-│   ├── Editable fields
-│   ├── Tags
-│   ├── Subtasks + progress bar
-│   └── Comments
-└── QuickAdd (inline task creation)
+│   ├── ThemeToggle          ← Animated pill toggle
+│   ├── ViewSwitcher         ← Hidden on mobile (handled by BottomNav)
+│   ├── FilterBar            ← Inline on desktop
+│   └── NewTaskButton        ← Hidden on mobile (handled by BottomNav)
+├── Main Content
+│   ├── BoardView            ← Snap-scroll on mobile
+│   │   └── BoardColumn × 4
+│   │       └── TaskCard
+│   ├── ListView             ← Compact rows on mobile
+│   └── CalendarView         ← Dot indicators on mobile
+├── BottomNav                ← Mobile only (fixed bottom)
+├── FilterSheet              ← Mobile only (bottom drawer)
+├── TaskModal                ← Bottom sheet on mobile / centered on desktop
+│   ├── Tabbed layout (mobile)
+│   └── Full layout (desktop)
+└── QuickAdd                 ← Bottom sheet overlay on mobile
 ```
 
 ---
 
 ## 🎨 Theme System
 
-The app uses a `ThemeContext` (React Context API) to propagate dark/light mode throughout all components. The preference is saved to `localStorage` under the key `notion_theme`.
+Uses React Context API. Theme preference is saved to `localStorage` key `notion_theme`.
 
-To toggle the theme programmatically:
 ```js
-const { dark, toggle } = useTheme(); // inside any child component
-toggle(); // flips the theme
+// In any child component:
+const { dark, toggle } = useTheme();
+toggle(); // flip between light and dark
 ```
 
 ---
 
 ## 💾 Data Storage
 
-All data is stored in `localStorage` under the key `notion_tasks_v3`. The shape is:
+Stored in `localStorage` key `notion_tasks_v3`:
 
 ```json
 {
@@ -218,7 +235,7 @@ All data is stored in `localStorage` under the key `notion_tasks_v3`. The shape 
 }
 ```
 
-To **reset all data**, open the browser console and run:
+**Reset all data:**
 ```js
 localStorage.removeItem("notion_tasks_v3");
 location.reload();
@@ -226,45 +243,20 @@ location.reload();
 
 ---
 
-## 🛠️ Customization
+## 🌐 Deploy to Vercel (recommended)
 
-### Add a new status
-In `STATUS_META`, add a new entry:
-```js
-"review": { label: "In Review", dot: "bg-purple-500" }
+```bash
+npm i -g vercel
+vercel
 ```
-
-### Add a new priority level
-In `PRIORITY_META`, add a new entry with both `light` and `dark` color classes.
-
-### Change default sample data
-Edit the `defaultData()` function at the top of `App.jsx`.
-
----
-
-## 📦 Dependencies
-
-| Package | Purpose |
-|---|---|
-| `react` | UI library |
-| `react-dom` | DOM renderer |
-| `tailwindcss` | Utility-first CSS framework |
-| `vite` | Build tool & dev server |
-| `postcss` | CSS processing (required by Tailwind) |
-| `autoprefixer` | CSS vendor prefixes (required by Tailwind) |
-
-No other runtime dependencies — no UI library, no date library, no state management library.
-
----
 
 ## 🌐 Deploy to GitHub Pages
 
-1. Install the GitHub Pages plugin:
 ```bash
 npm install -D gh-pages
 ```
 
-2. Add to `package.json` scripts:
+Add to `package.json`:
 ```json
 "scripts": {
   "predeploy": "npm run build",
@@ -272,28 +264,27 @@ npm install -D gh-pages
 }
 ```
 
-3. Set the `base` in `vite.config.js`:
+Set base in `vite.config.js`:
 ```js
-export default {
-  base: '/YOUR-REPO-NAME/',
-}
+export default { base: '/YOUR-REPO-NAME/' }
 ```
 
-4. Deploy:
 ```bash
 npm run deploy
 ```
 
 ---
 
-## 🌐 Deploy to Vercel (recommended)
+## 📦 Dependencies
 
-```bash
-npm install -g vercel
-vercel
-```
+| Package | Purpose |
+|---|---|
+| `react` + `react-dom` | UI library |
+| `tailwindcss` | Utility-first styling |
+| `vite` | Build tool & dev server |
+| `postcss` + `autoprefixer` | CSS processing |
 
-Follow the prompts — Vite projects are auto-detected.
+Zero runtime dependencies beyond React and Tailwind.
 
 ---
 
@@ -303,6 +294,4 @@ MIT — free to use, modify, and distribute.
 
 ---
 
-## 🙏 Inspiration
-
-Inspired by [Notion](https://notion.so) — built from scratch with no official affiliation.
+*Inspired by [Notion](https://notion.so). Built from scratch with no official affiliation.*
